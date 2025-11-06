@@ -1,0 +1,17 @@
+/* src/index.css */
+:root {
+  /* Cores da sua anotação */
+  --bemol-blue: #005EB8;
+  --bemol-blue-dark: #004a94;
+  --background-gray: #f4f4f4; /* Cinza claro para o fundo */
+  --border-gray: #e0e0e0;
+  --text-dark: #333;
+  --text-light: #666;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--background-gray);
+  color: var(--text-dark);
+}

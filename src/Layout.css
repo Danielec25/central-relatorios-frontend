@@ -1,0 +1,240 @@
+/* src/Layout.css */
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- 1. Sidebar (Painel Esquerdo - FILTROS) --- */
+.sidebar {
+  width: 300px; /* Um pouco menor */
+  background: #ffffff;
+  border-right: 1px solid var(--border-gray);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-gray);
+}
+.sidebar-header h2 {
+  margin: 0;
+}
+.sidebar-header .user-info {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.filters {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-gray);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.filters label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+.filters select {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-gray);
+}
+
+/* --- 2. Report List (Painel Central - JOBS) --- */
+.report-list-panel {
+  flex: 1; /* Ocupa o espaço central */
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: var(--background-gray);
+}
+.report-list-panel h2 {
+  margin-top: 0;
+  border-bottom: 1px solid var(--border-gray);
+  padding-bottom: 1rem;
+}
+
+.session h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--bemol-blue);
+}
+.job-button {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--border-gray);
+  background: #ffffff;
+  text-align: left;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s ease;
+}
+.job-button:hover {
+  background: #f7f7f7;
+  border-color: #aaa;
+}
+.job-button.active {
+  background: var(--bemol-blue);
+  color: white;
+  font-weight: 600;
+  border-color: var(--bemol-blue);
+}
+
+
+/* --- 3. Right Panel (Painel Direito - AGENDAMENTOS) --- */
+.right-panel {
+  width: 400px;
+  background: #ffffff;
+  border-left: 1px solid var(--border-gray);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo para o painel "TodaySchedule" */
+.today-schedule-panel {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+.today-schedule-panel h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+}
+
+.run-item {
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.run-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.run-item-header strong {
+  color: var(--bemol-blue);
+  font-size: 1rem;
+  /* Limita o texto para não quebrar */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.status-badge.ativo {
+  background: #e0f2e9;
+  color: #0d6b3a;
+}
+.status-badge.inativo {
+  background: #fdeaea;
+  color: #a4262c;
+}
+
+.run-item-details {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-top: 0.75rem;
+}
+.run-item-details p {
+  margin: 4px 0;
+  word-break: break-all; /* Quebra e-mails longos */
+}
+
+
+/* --- Formulário (Scheduler.jsx) --- */
+/* (Os estilos do formulário que já tínhamos) */
+.scheduler-panel {
+  flex: 1;
+  padding: 3rem;
+  overflow-y: auto;
+}
+.scheduler-panel.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-light);
+}
+.form-group {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+}
+.form-group label {
+  width: 120px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+.button-group .freq-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-gray);
+  background: #fff;
+  cursor: pointer;
+}
+.button-group .freq-button.active {
+  background: var(--bemol-blue);
+  color: white;
+  border-color: var(--bemol-blue);
+}
+.button-group .freq-button:first-child {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.button-group .freq-button:last-child {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.time-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.time-group .time-input {
+  width: 50px;
+  padding: 0.5rem;
+  text-align: center;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+}
+.time-group .timezone-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+}
+.save-button {
+  background: var(--bemol-blue);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.save-button:hover {
+  background: var(--bemol-blue-dark);
+}
+.future-preview {
+  display: block;
+  margin-top: 1rem;
+  color: var(--text-light);
+  font-style: italic;
+}
